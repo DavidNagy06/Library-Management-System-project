@@ -1,14 +1,14 @@
 .container {
-    display: flex; /*Az elemek egymas mellett lesznel*/
-    align-items: flex-start;
-    gap: 20px;
+  display: flex; /*Az elemek egymas mellett lesznel*/
+  align-items: flex-start;
+  gap: 20px;
 }
 canvas {
-    border: 1px solid black;
+  border: 1px solid black;
 }
 
 .szinek {
-    width: 200px;
-    height: 500px;
-    border: 1px solid black;
+  width: 200px;
+  height: 500px;
+  border: 1px solid black;
 }

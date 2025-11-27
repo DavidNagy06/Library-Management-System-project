@@ -1,0 +1,125 @@
+body {
+  background-image: url(Kepek/hatter3.jpg);
+  background-attachment: fixed;
+  background-repeat: repeat; /*A kep ismetlodik x y iranyba*/
+  background-size: 100%;
+}
+
+.centered-text {
+  text-align: center;
+}
+h1,
+h2 {
+  color: rgb(99, 5, 5);
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  text-decoration: underline;
+}
+
+ol.roman {
+  list-style-type: upper-roman;
+}
+
+ol.zero {
+  list-style-type: decimal-leading-zero;
+}
+
+ul.none {
+  list-style-type: none;
+}
+.text-style {
+  font-size: 20px;
+  font-weight: bold;
+  font-style: oblique;
+  text-align: left;
+  text-decoration: solid;
+}
+
+section h2 {
+  color: rgb(43, 43, 171);
+  font-size: 35px;
+  font-family: cursive;
+}
+
+a:link {
+  color: blue;
+  font-style: normal;
+}
+
+a:visited {
+  color: purple;
+  font-style: italic;
+}
+
+a:hover {
+  color: rgb(175, 92, 239);
+  font-style: bold;
+}
+
+a:active {
+  color: coral;
+  font-style: oblique;
+}
+
+.keret {
+  border-width: 5px; /*Keret vastagsaga*/
+  border-style: solid; /*Keret tipusa*/
+  border-top-color: rgb(161, 22, 22);
+  border-left-color: white;
+  border-bottom-color: lightskyblue;
+  border-right-color: black;
+}
+
+table {
+  border-collapse: collapse;
+  width: 80%; /*Szelessege a kepernyohoz kepest*/
+  margin: 20px auto; /*kozepre igazitas mindket oldalrol*/
+}
+
+th {
+  background-color: red;
+  color: whitesmoke;
+  font-weight: bold;
+  padding: 10px; /*Hely a tartalom es a szoveg kozot*/
+  text-align: center;
+  border: 2px solid black;
+}
+
+td {
+  background-color: rgb(230, 94, 94);
+  padding: 8px;
+  text-align: center;
+  border: 1px solid black;
+}
+
+.flexbox {
+  display: flex;
+  justify-content: center; /*Tartalom vizszintesen kozepre*/
+  align-items: center; /*Tartalom fuggolegesen kozepre*/
+  gap: 20px; /*Kepek kozti tavolsag*/
+  margin: 30px auto;
+}
+
+.oldal-kep {
+  width: 400px;
+  height: auto;
+}
+
+.szoveg {
+  background-color: rgb(244, 57, 57);
+  color: white;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  min-width: 100px; /*Minimum szelesseg*/
+}
+
+@media screen and (max-width: 600px) {
+  .oldal-kep {
+    display: none; /*Kiskepernyon a kepek eltunnek*/
+  }
+
+  .flexbox {
+    justify-content: center; /*Szoveget kozepre helyezzuk*/
+  }
+}

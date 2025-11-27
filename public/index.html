@@ -1,131 +1,88 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="styles.css">
-    <title>Bayern München rajongói oldal</title>
-</head>
-<body>
-    <header>
-        <h1 class="centered-text">Bayern München rajongói oldal</h1>
-        <nav>
-            <!--Navigacio a html oldalak kozott-->
-            <a href="index.html">Kezdolap</a>
-            <a href="webshop.html">WebShopunk</a>
-            <a href="partnerek.html">Partnereink</a>
-        </nav>
-    </header>
-    <!--Main-el jelolom az oldal torzset-->
-    <main>
-        <h2>Magunkrol</h2>
-        <p class="text-style">Ez a rajongói veboldal a <em class="text-style">Web Programozás</em> tantárgy keretein belül jött létre!</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+  </head>
+  <body>
+    <div class="admin">
+      <h2>Cim1</h2>
+      <form action="/books" method="post" enctype="multipart/form-data">
+        <label>ISBN: </label>
+        <input type="text" name="isbn" required > <br><br>
 
-        <!--Nehany informacio szeretett csaparomrol-->
-        <h3>A klub alapinformációi:</h3>
+        <label>Cim: </label>
+        <input type="text" name="cim" required > <br><br>
 
-        <!--Listak letrehozasa-->
-        <ul>
-            <li>Alapitás éve: 1900</li>
-            <li>Stadion: Allianz Arena</li>
-            <li>Város: München, Németország</li>
-            <li>Vezető edző: Vincent Kompany</li>
-            <li>Klub színek: piros/fehér</li>
-        </ul>
+        <label>Szerzo: </label>
+        <input type="text" name="szerzo" required > <br><br>
 
-        <h3>Legemlékezetesebb szezonok:</h3>
+        <label>Kiadasi ev: </label>
+        <input type="number" name="kiadEv" required > <br><br>
 
-        <ol class="roman">
-            <li>1973-74 - első BEK győzelem</li>
-            <li>2000-01 - Bajnokok Ligája győzelem a Valencia ellen</li>
-            <li>2012-13 - triplázás (BL, Bundesliga, Német Kupa)</li>
-            <li>2019-20 - ismét triplázás Hansi Flickkel</li>
-        </ol>
+        <label>Osszefoglalo: </label>
+        <textarea name="osszefoglalo"></textarea> <br><br>
 
-        <h3>Bayern legeredményesebb játékosai (meccs/gol):</h3>
+        <label>Boritokep: </label>
+        <input type="file" name="borito" required > <br><br>
 
-        <ol class="zero">
-            <li>Gerd Müller (613/570)</li>
-            <li>R. Lewandowski (375/344)</li>
-            <li>Thomas Müller (756/250)</li>
-            <li>Rainer Ohlhauser (360/229)</li>
-            <li>Karl-Heinz Rummenigge (422/217)</li>
-            <li>Roland Wohlfarth (332/156)</li>
-        </ol>
+        <label>Peldanyok szama: </label>
+        <input type="number" name="peldany" > <br><br>
 
-        <h3>Legfontosabb trófeák:</h3>
+        <button type="submit">Submit</button>
+      </form>
 
-        <ul>
-            <li>Bundesliga bajnoki címek - 34</li>
-            <li>Német kupa győzelmek - 20</li>
-            <li>Német szuperkupa - 11</li>
-            <li>Bajnokok Ligája győzelmek - 6</li>
-            <li>FIFA Klubvilágbajnokság - 2</li>
-            <li>UEFA Szuperkupa - 2</li>
-        </ul>
+      <p id="message"></p>
+    </div>
+    <br><br>
+    <div class="kolcsonzes">
+      <h2>Cim2</h2>
+      <form action="/borrow" method="post">
+        <label>Nev: </label>
+        <input type="text" name="nev" required > <br><br>
 
-        <h3>Jelenlegi jatékos keret:</h3>
+        <label>ISBN: </label>
+        <input type="text" name="isbn" required > <br><br>
 
-        <!--Tablazat a csapat jelenlegi jatekosaival-->
-        <table>
-            <thead>
-                <tr>
-                    <th scope="col">Kapusok</th>
-                    <th scope="col">Védők</th>
-                    <th scope="col">Középpályások</th>
-                    <th scope="col">Támadók</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Manuel Neuer</td>
-                    <td>Joshua Kimmich</td>
-                    <td>Jamal Musiala</td>
-                    <td>Harry Kane</td>
-                </tr>
-                <tr>
-                    <td>Sven Ulreich</td>
-                    <td>Dayot Upamecano</td>
-                    <td>Leon Goretzka</td>
-                    <td>Luis Diaz</td>
-                </tr>
-                <tr>
-                    <td>Daniel Peretz</td>
-                    <td>Alphonso Davies</td>
-                    <td>Joao Palinha</td>
-                    <td>Michael Olise</td>
-                </tr>
-                <tr>
-                    <td>Jonas Urbig</td>
-                    <td>Raphael Guerreiro</td>
-                    <td>Konrad Laimer</td>
-                    <td>Nicolas Jackson</td>
-                </tr>
-            </tbody>
-        </table>
-        <section>
-            <h2>Kepek</h2>
-            <!--Ket kep koztunk egy szoveg-->
-            <div class="flexbox">
-                <img src="Kepek/arena.jpg" alt="allianzarena" class="oldal-kep">
+        <label>Mit szeretnel csinalni? </label>
+        <select name="action">
+          <option value="borrow">Kolcsonzes</option>
+          <option value="return">Visszaadas</option>
+        </select>
 
-                <div class="szoveg">
-                    <p class="keret">Baloldalt az Allianz Arena, <br> jobb oldalt a 2025/26 szezon csapatfotoja</p>
-                </div>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
 
-                <img src="Kepek/Teamfoto.avif" alt="" class="oldal-kep">
-            </div>
-            <br><br>
-            <!--Olyan kep, amelyre ha ranyomunk akkor elvisz arra az oldalra ahonnan meg lehet venni a jegyeket-->
-            <a href="https://tickets.fcbayern.com/Internetverkauf/start.aspx">A képre kattintva tudsz jegyet vásárolni a <br> Bayern München következő mérkőzéseire!<br><img src="https://img.fcbayern.com/image/upload/f_auto/q_auto/ar_16:9,c_fill,g_custom,w_384/v1653374944/cms/public/images/fcbayern-com/homepage/club/tickets/teaserbilder/220518_Ticketshop_Kacheln_EN13.png" alt="" width="300" height="150"></a>
-        </section>
-        <!--Link a weboldal elejere-->
-        <a href="#top">Vissza az elejére</a>
-    </main>
+    <p id="message2"></p>
 
-    <footer>
-        <!--Azonosito informaciok-->
-        <p>Nev: Nagy David<br>Csoport: 523<br>Azonosito: ndim2484</p>
-    </footer>
-</body>
+    <div class="kereses">
+      <h2>cim3</h2>
+      <form action="/search" method="GET">
+        <label>Cim: </label>
+        <input type="text" name="cim" > <br><br>
+
+        <label>Szerzo: </label>
+        <input type="text" name="szerzo" > <br><br>
+
+        <label>Minimum ev: </label>
+        <input type="number" name="minimev" > <br><br>
+
+        <label>Maximum ev: </label>
+        <input type="number" name="maxev" ><br><br>
+
+        <label>
+          <input type="checkbox" name="inStock" value="1" />
+          Csak raktoran levoket mutasson
+        </label>
+
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <p id="message3"></p>
+
+    <script src="script.js"></script>
+  </body>
 </html>

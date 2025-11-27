@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "start": "node index.js",
     "lint-html": "html-validate --max-warnings=0 --ext .html .",
     "lint": "eslint --no-error-on-unmatched-pattern --max-warnings=0 --ext .js,.mjs,.cjs .",
     "format": "prettier --write ."
@@ -12,7 +13,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.21.0",
-    "eslint": "9.21.0",
+    "eslint": "^9.21.0",
     "eslint-config-prettier": "10.0.1",
     "eslint-plugin-import": "2.31.0",
     "eslint-plugin-prettier": "5.2.3",
@@ -20,6 +21,12 @@
     "eslint-plugin-security": "3.0.1",
     "globals": "16.0.0",
     "html-validate": "9.4.0",
-    "prettier": "3.5.2"
+    "nodemon": "^3.1.11",
+    "prettier": "^3.5.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "multer": "^2.0.2"
   }
 }

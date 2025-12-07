@@ -1,5 +1,5 @@
 import sql from 'mssql';
-import dbConfig from '../config/database.js';
+import config from '../config/database.js';
 
 class Database {
   constructor() {
@@ -12,7 +12,7 @@ class Database {
     }
 
     try {
-      this.pool = await sql.connect(dbConfig);
+      this.pool = await sql.connect(config);
       console.log('Sikeres csatlakozas az adatbazishoz');
       return this.pool;
     } catch (err) {
@@ -31,11 +31,9 @@ class Database {
   async query(query, params = []) {
     const pool = await this.connect();
     const request = pool.request();
-
     params.forEach((param, index) => {
       request.input(`param${index}`, param);
     });
-
     return request.query(query);
   }
 

@@ -1,0 +1,12 @@
+1. lepes
+	- Ahhoz hogy a szerver mukodjon, el kell inditani az mssql-t, majd elinditani az adatbazist 1szer
+2. lepes
+	- A megfelelo mappaban a bash terminalba be kell irni: npm start. Ez elinditja a szerjert
+3.lepes
+	- A terminalba ki lesz irva egy link, azt meg kell nyitni a bongeszoben
+
+Ha fennal a veszelye annak, hogy nem teremt megfelelo kapcsolatot az adatbazissal, akkor a servicesnel az SQL Server (MSSQLSERVER) startup type-jat automaticra kell allitani, ezitan startot adni neki
+
+Ha ez nem oldja meg akkor az SQL Server Configuration Managert elinditva az SQL Server Network Configurationnon belul a Protocols for MSSQLSERVER-nel a TCP/IP Enable-re kell allitani.
+
+Nekem ezek a lepesek megoldottak a problemat

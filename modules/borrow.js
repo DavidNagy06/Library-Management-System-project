@@ -6,7 +6,7 @@ class Borrow {
     const query = `
                     INSERT INTO Kolcsonzes (FID, KID, KolcsonzesDatum, Allapot)
                     OUTPUT INSERTED.*
-                    VALUES (@FID, @KID, GETDATE(), 'kolcsonozve')
+                    VALUES (@param0, @param1, GETDATE(), 'kolcsonozve')
                 `;
 
     const result = await db.query(query, [borrowData.fid, borrowData.kid]);
@@ -20,8 +20,8 @@ class Borrow {
             UPDATE Kolcsonzes
             SET VisszahozasiDatum = GETDATE(),
                 Allapot = 'visszahozva'
-            WHERE KolcsID = @KolcsID AND VisszahozasiDatum IS NULL
-            RETURNING *
+            OUTPUT INSERTED.*
+            WHERE KolcsID = @param0 AND VisszahozasiDatum IS NULL
         `;
 
     const result = await db.query(query, [borrowId]);
@@ -34,7 +34,7 @@ class Borrow {
             SELECT k.*, f.Nev as FelhasznaloNev
             FROM Kolcsonzes k
             JOIN Felhasznalo f ON k.FID = f.FID 
-            WHERE k.KID = @KID AND k.VisszahozasiDatum IS NULL
+            WHERE k.KID = @param0 AND k.VisszahozasiDatum IS NULL
             ORDER BY k.KolcsonzesDatum DESC
         `;
 
@@ -46,11 +46,11 @@ class Borrow {
   async findActiveByUserAndBook(userId, bookId) {
     const query = `
             SELECT * FROM Kolcsonzes
-            WHERE FID = @FID AND KID = @KID AND VisszahozasiDatum IS NULL
+            WHERE FID = @param0 AND KID = @param1 AND VisszahozasiDatum IS NULL
         `;
 
     const result = await db.query(query, [userId, bookId]);
-    return result.recordset[0];
+    return result.recordset[0] || null;
   }
 }
 

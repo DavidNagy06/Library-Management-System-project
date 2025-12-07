@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uj konyv</title>
+    <link rel="stylesheet" type="text/css" href="../../styles.css">
+</head>
+<body>
+    <a href="/" class="back-link">← Vissza a listahoz</a>
+    
+    <div class="admin">
+        <h2>Uj konyv hozzaadasa</h2>
+        <form action="/books" method="post" enctype="multipart/form-data">
+            <label>ISBN: </label>
+            <input type="text" name="isbn" required value="" /> <br><br />
+
+            <label>Cim: </label>
+            <input type="text" name="cim" required value="" /> <br><br />
+
+            <label>Szerzo: </label>
+            <input type="text" name="szerzo" required value="" /> <br><br />
+
+            <label>Kiadasi év: </label>
+            <input type="number" name="kiadasiEv" required value="" /> <br><br />
+
+            <label>Osszefoglalo: </label>
+            <textarea name="osszefoglalo"></textarea> <br><br />
+
+            <label>Boritokep: </label>
+            <input type="file" name="borito" required /> <br><br />
+
+            <label>Peldanyok szama: </label>
+            <input type="number" name="peldany" value="1" /> <br><br />
+
+            <button type="submit">Mentes</button>
+        </form>
+    </div>
+</body>
+</html>

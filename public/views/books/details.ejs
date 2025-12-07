@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= book.Cim %> - Reszletek</title>
+    <link rel="stylesheet" type="text/css" href="../../styles.css">
+</head>
+<body>
+    <a href="/" class="back-link">← Vissza a listahoz</a>
+    
+    <!-- KÖNYV RÉSZLETEI -->
+    <div class="book-detail">
+        <% if (book.BoritoKep) { %>
+            <img src="/uploads/<%= book.BoritoKep %>" alt="<%= book.Cim %>" style="max-width: 300px; float: left; margin-right: 20px;">
+        <% } %>
+        
+        <h1><%= book.Cim %></h1>
+        <p><strong>Szerzo:</strong> <%= book.Szerzo %></p>
+        <p><strong>Kiadasi ev:</strong> <%= book.KiadasiEv %></p>
+        <p><strong>ISBN:</strong> <%= book.ISBN %></p>
+        <p><strong>Peldanyok szama:</strong> <%= book.PeldanyokSzama %> db</p>
+        
+        <% if (book.Osszefoglalo) { %>
+            <h3>Osszefoglalo:</h3>
+            <p><%= book.Osszefoglalo %></p>
+        <% } %>
+        
+        <div style="clear: both;"></div>
+    </div>
+    
+    <!-- AKTÍV KÖLCSÖNZÉSEK -->
+    <% if (borrows && borrows.length > 0) { %>
+    <div style="width: 800px; margin: 0 auto;">
+        <h3>Aktiv kolcsonzesek:</h3>
+        <table class="borrows-table">
+            <tr>
+                <th>Felhasznalo</th>
+                <th>Kolcsonzes datuma</th>
+                <th>Muvelet</th>
+            </tr>
+            <% borrows.forEach(borrow => { %>
+            <tr>
+                <td><%= borrow.FelhasznaloNev %></td>
+                <td><%= formatDate(borrow.KolcsonzesDatum) %></td>
+                <td>
+                    <form action="/return/<%= borrow.KolcsID %>" method="POST" style="display: inline;">
+                        <button type="submit" onclick="return confirm('Biztos visszahozta?')">
+                            Visszahozas
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            <% }) %>
+        </table>
+    </div>
+    <% } %>
+    
+    <!-- KÖLCSÖNZÉS ŰRLAP (ALJÁN) -->
+    <div class="kolcsonzes">
+        <h2>Konyv kolcsonzese</h2>
+        <form action="/borrow" method="post">
+            <input type="hidden" name="bookId" value="<%= book.KID %>">
+            
+            <label>Felhasznalo: </label>
+            <select name="userId" required>
+                <option value="">Valassz felhasznalot...</option>
+                <% users.forEach(user => { %>
+                    <option value="<%= user.FID %>"><%= user.Nev %></option>
+                <% }) %>
+            </select> <br><br>
+
+            <button type="submit">Kolcsonzes</button>
+        </form>
+    </div>
+</body>
+</html>

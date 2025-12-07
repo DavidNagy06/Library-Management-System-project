@@ -10,7 +10,7 @@ class User {
 
   // asszinkron fuggveny amely segitsegevel megkapjuk egy adott felhasznalo adatait
   async findByID(id) {
-    const query = `SELECT * FROM Felhasznalo WHERE FID = @FID`;
+    const query = `SELECT * FROM Felhasznalo WHERE FID = @param0`;
     const result = await db.query(query, [id]);
     return result.recordset[0];
   }

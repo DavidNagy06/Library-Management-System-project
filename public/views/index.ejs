@@ -46,13 +46,15 @@
                 <h3><a href="/books/<%= book.KID %>" class="back-link"><%= book.Cim %></a></h3>
                 <p><strong>Szerzo:</strong> <%= book.Szerzo %></p>
                 <p><strong>Ev:</strong> <%= book.KiadasiEv %></p>
-                <p><strong>ISBN:</strong> <%= book.ISBN %></p>
+                <p>
+                    <strong>ISBN:</strong>
+                    <a href="#" class="isbn-link" data-book-id="<%= book.KID %>">
+                        <%= book.ISBN %>
+                    </a>
+                </p>
                 <p><strong>Peldanyok:</strong> <%= book.PeldanyokSzama %> db</p>
                 
-                <% if (book.Osszefoglalo) { %>
-                    <p><%= book.Osszefoglalo.substring(0, 100) %>...</p>
-                <% } %>
-                
+                <div id="extra-<%= book.KID %>" class="extra-info"></div>
                 <a href="/books/<%= book.KID %>" class="back-link">Reszletek</a>
             </div>
             <% }) %>
@@ -65,5 +67,28 @@
     <div>
         <a href="/books/new">Uj konyv hozzaadasa</a>
     </div>
+
+    <script>
+        document.querySelectorAll('.isbn-link').forEach(link => {
+            link.addEventListener('click', async (e) => {
+                e.preventDefault();
+
+                const bookId = link.dataset.bookId;
+                const container = document.getElementById(`extra-${bookId}`);
+
+                try {
+                    const res = await fetch(`/api/books/${bookId}/details`);
+                    const data = await res.json();
+
+                    container.innerHTML = `
+                        <p><strong>Osszefoglalo:</strong> ${data.osszefoglalo || 'Nincs adat'}</p>
+                        <p><strong>Elerheto peldanyok:</strong> ${data.peldanyokSzama}</p>
+                    `;
+                } catch {
+                    container.innerHTML = '<p>Hiba az adatok betoltesekor</p>';
+                }
+            });
+        });
+    </script>
 </body>
 </html>

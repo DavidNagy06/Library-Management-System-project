@@ -146,7 +146,7 @@ export default function registerRoutes(app) {
         peldanyokSzama: book.PeldanyokSzama,
       });
     } catch (err) {
-      return res.status(500).json({ error: 'Szerverhiba' });
+      return res.status(500).json({ error: `Szerverhiba: ${err.message}` });
     }
   });
 
@@ -201,7 +201,7 @@ export default function registerRoutes(app) {
         peldanyokSzama: book.PeldanyokSzama,
       });
     } catch (err) {
-      return res.status(500).json({ error: 'Szerverhiba' });
+      return res.status(500).json({ error: `Szerverhiba ${err.message}` });
     }
   });
 
@@ -228,7 +228,7 @@ export default function registerRoutes(app) {
     } catch (error) {
       return res.status(500).json({
         success: false,
-        message: 'Hiba tortent a torles soran',
+        message: `Hiba tortent a torles soran: ${error.message}`,
       });
     }
   });

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konyvtar</title>
+    <link rel="stylesheet" type="text/css" href="../styles.css">
+</head>
+<body>
+    <div class="kereses">
+        <h2>Konyv keresese</h2>
+        <form action="/" method="get">
+            <label>Cim: </label>
+             <input type="text" name="cim" value="<%= searchQuery.cim || '' %>"> <br><br>
+
+            <label>Szerzo: </label>
+            <input type="text" name="szerzo" value="<%= searchQuery.szerzo || '' %>"> <br /><br />
+
+            <label>Minimum ev: </label>
+            <input type="number" name="minimev" value="<%= searchQuery.minEv || '' %>"/> <br /><br />
+
+            <label>Maximum ev: </label>
+            <input type="number" name="maxev" value="<%= searchQuery.maxEv || '' %>"/><br /><br />
+
+            <label>
+            <input type="checkbox" name="inStock" value="1" <%= searchQuery.inStock ? 'checked' : '' %> />
+                Csak raktoran levoket mutasson
+            </label>
+
+            <button type="submit">Search</button>
+            <a href="/" style="margin-left: 10px;">Osszes konyv</a>
+        </form>
+    </div>
+
+    <h1>Konyvek</h1>
+    <% if (books && books.length > 0) { %>
+        <div class="books-container">
+            <% books.forEach(book => { %>
+            <div class="book-card">
+                <% if (book.BoritoKep) { %>
+                    <img src="/uploads/<%= book.BoritoKep %>" alt="<%= book.Cim %>" class="book-cover">
+                <% } else { %>
+                    <div>Nincs kep</div>
+                <% } %>
+                
+                <h3><a href="/books/<%= book.KID %>" class="back-link"><%= book.Cim %></a></h3>
+                <p><strong>Szerzo:</strong> <%= book.Szerzo %></p>
+                <p><strong>Ev:</strong> <%= book.KiadasiEv %></p>
+                <p>
+                    <strong>ISBN:</strong>
+                    <a href="#" class="isbn-link" data-book-id="<%= book.KID %>">
+                        <%= book.ISBN %>
+                    </a>
+                </p>
+                <p><strong>Peldanyok:</strong> <%= book.PeldanyokSzama %> db</p>
+                
+                <div id="extra-<%= book.KID %>" class="extra-info"></div>
+                <a href="/books/<%= book.KID %>" class="back-link">Reszletek</a>
+            </div>
+            <% }) %>
+        </div>
+    <% } else { %>
+        <p>Nincsenek konyvek.</p>
+        <a href="/books/new">Uj konyv hozzaadasa</a>
+    <% } %>
+    
+    <div>
+        <a href="/books/new">Uj konyv hozzaadasa</a>
+    </div>
+
+    <script>
+        document.querySelectorAll('.isbn-link').forEach(link => {
+            link.addEventListener('click', async (e) => {
+                e.preventDefault();
+
+                const bookId = link.dataset.bookId;
+                const container = document.getElementById(`extra-${bookId}`);
+
+                try {
+                    const res = await fetch(`/api/books/${bookId}/details`);
+                    const data = await res.json();
+
+                    container.innerHTML = `
+                        <p><strong>Osszefoglalo:</strong> ${data.osszefoglalo || 'Nincs adat'}</p>
+                        <p><strong>Elerheto peldanyok:</strong> ${data.peldanyokSzama}</p>
+                    `;
+                } catch {
+                    container.innerHTML = '<p>Hiba az adatok betoltesekor</p>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

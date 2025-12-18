@@ -191,6 +191,20 @@ export default function registerRoutes(app) {
     }
   });
 
+  app.get('/api/books/:id/details', async (req, res) => {
+    try {
+      const book = await Book.findByID(req.params.id);
+      if (!book) return res.status(404).json({ error: 'Konyv nem talalhato' });
+
+      return res.json({
+        osszefoglalo: book.Osszefoglalo,
+        peldanyokSzama: book.PeldanyokSzama,
+      });
+    } catch (err) {
+      return res.status(500).json({ error: 'Szerverhiba' });
+    }
+  });
+
   app.post('/api/borrows/:borrowId', async (req, res) => {
     try {
       const borrowId = parseInt(req.params.borrowId, 10);

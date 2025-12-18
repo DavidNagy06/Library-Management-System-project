@@ -15,7 +15,7 @@ const app = express();
 const PORT = 3000;
 
 app.set('view engine', 'ejs');
-app.set('views', path.join(dirname, 'public', 'views'));
+app.set('views', path.join(dirname, 'views'));
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());

@@ -68,27 +68,6 @@
         <a href="/books/new">Uj konyv hozzaadasa</a>
     </div>
 
-    <script>
-        document.querySelectorAll('.isbn-link').forEach(link => {
-            link.addEventListener('click', async (e) => {
-                e.preventDefault();
-
-                const bookId = link.dataset.bookId;
-                const container = document.getElementById(`extra-${bookId}`);
-
-                try {
-                    const res = await fetch(`/api/books/${bookId}/details`);
-                    const data = await res.json();
-
-                    container.innerHTML = `
-                        <p><strong>Osszefoglalo:</strong> ${data.osszefoglalo || 'Nincs adat'}</p>
-                        <p><strong>Elerheto peldanyok:</strong> ${data.peldanyokSzama}</p>
-                    `;
-                } catch {
-                    container.innerHTML = '<p>Hiba az adatok betoltesekor</p>';
-                }
-            });
-        });
-    </script>
+    <script src="/js/books.js"></script>
 </body>
 </html>

@@ -72,24 +72,6 @@
         </form>
     </div>
 
-    <script>
-        document.querySelectorAll('.delete-borrow-btn').forEach(button => {
-            button.addEventListener('click', async () => {
-                const borrowId = button.dataset.borrowId;
-
-                if (!confirm('Biztosan torlod?')) return;
-
-                const res = await fetch(`/api/borrows/${borrowId}`, { method: 'POST' });
-                const data = await res.json();
-
-                alert(data.message);
-
-                if (data.success) {
-                    const row = document.getElementById(`borrow-row-${borrowId}`);
-                    if (row) row.remove();
-                }
-            });
-        });
-    </script>
+    <script src="/js/borrow.js"></script>
 </body>
 </html>

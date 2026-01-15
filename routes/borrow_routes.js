@@ -1,10 +1,13 @@
 import Borrow from '../modules/borrow.js';
 import Book from '../modules/books.js';
 
+import { requireLogin } from '../middleware/auth.js';
+
 export function registerBorrowRoutes(app) {
-  app.post('/borrow', async (req, res) => {
+  app.post('/borrow', requireLogin, async (req, res) => {
     try {
-      const { bookId, userId } = req.body;
+      const { bookId } = req.body;
+      const userId = req.session.user.FID;
       console.log(`Kolcsonzes kezdese - BookID: ${bookId}, UserID: ${userId}`);
       if (!bookId || !userId) {
         console.log('Konyv es felhasznalo megadasa kotelezo');
@@ -35,7 +38,6 @@ export function registerBorrowRoutes(app) {
       return res.redirect(`/books/${bookId}`);
     } catch (error) {
       console.error('Hiba a kolcsonzesnel:', error.message);
-      console.error('Teljes hiba:', error);
       return res.render('error', {
         title: 'Kolcsonzesi hiba',
         message: `Hiba történt a kölcsönzés során: ${error.message}`,
@@ -43,31 +45,18 @@ export function registerBorrowRoutes(app) {
     }
   });
 
-  app.post('/api/borrows/:borrowId', async (req, res) => {
-    try {
-      const borrowId = parseInt(req.params.borrowId, 10);
-      console.log(`Visszahozas BorrowID: ${borrowId}`);
+  app.delete('/api/borrows/:borrowId', requireLogin, async (req, res) => {
+    const borrowId = parseInt(req.params.borrowId, 10);
+    const userId = req.session.user.FID;
 
-      const returned = await Borrow.returnBook(borrowId);
+    const returned = await Borrow.returnBookByUser(borrowId, userId);
 
-      if (!returned) {
-        console.log('A kolcsonzes nem talalhato vagy mar visszahoztak!');
-        return res.status(404).json({ success: false, message: 'A kolcsonzes nem talalhato vagy mar visszahoztak' });
-      }
-
-      await Book.updatePeldanyok(returned.KID, 1);
-
-      console.log(`Visszahozas sikeres, konyv ID: ${returned.KID}`);
-      return res.json({
-        success: true,
-        message: 'Kolcsonzes sikeresen torolve',
-        borrowId,
-      });
-    } catch (error) {
-      return res.status(500).json({
-        success: false,
-        message: `Hiba tortent a torles soran: ${error.message}`,
-      });
+    if (!returned) {
+      return res.status(403).json({ success: false, message: 'Nincs jogosultsagod vagy mar vissza lett hozva' });
     }
+
+    await Book.updatePeldanyok(returned.KID, 1);
+
+    return res.json({ success: true, message: 'Sikeres visszahozas', borrowId });
   });
 }

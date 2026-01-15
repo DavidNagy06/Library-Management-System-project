@@ -35,6 +35,8 @@ CREATE TABLE Felhasznalo (
 
 CREATE TABLE Konyv (
 	KID INT PRIMARY KEY IDENTITY(1,1),
+	ISBN VARCHAR(20) NOT NULL UNIQUE,
+	TulajID INT FOREIGN KEY REFERENCES Felhasznalo(FID),
 	Cim VARCHAR(30),
 	Szerzo VARCHAR(30),
 	KiadasiEv INT,
@@ -54,14 +56,14 @@ CREATE TABLE Kolcsonzes (
     CONSTRAINT UC_Kolcsonzes_Aktiv UNIQUE (KID, VisszahozasiDatum)
 );
 
-INSERT INTO Konyv(Cim, Szerzo, KiadasiEv, Osszefoglalo, BoritoKep, PeldanyokSzama, LetrehozasDatuma) VALUES
-('Harry Potter 2', 'J.K.Rowling', 'Ez a vilag legjobb konyve', 'HP2.jpg', 2015)
+INSERT INTO Konyv(ISBN, TulajID, Cim, Szerzo, KiadasiEv, Osszefoglalo, BoritoKep, PeldanyokSzama) VALUES
+(1444, 1, 'Harry Potter 2', 'J.K.Rowling', 2015, 'Ez a vilag legjobb konyve', 'HP2.jpg', 5);
 
 INSERT INTO Felhasznalo(Nev, Email, Jelszo) VALUES
-('Kovacs Janos', 'kovacs.janos@email.com', 'jelszo'),
-('Nagy Eva', 'nagy.eva@email.com', '1234'),
-('Toth Gabor', 'toth.gabor@email.com', 'kutyamacska'),
-('Szabo Anna', 'szabo.anna@email.com', 'OrbanViktorAKiraly'),
-('Horvath Peter', 'horvath.peter@email.com', 'zambojimmy');
+('Kovacs Janos', 'kovacs.janos@email.com', '$2b$10$gbe5P.q18CGYiQsDgbf35eJw/o4FOpKzkAyKel9OyL9GsmnlB70mu'),
+('Nagy Eva', 'nagy.eva@email.com', '$2b$10$WmgpCcsAp9gMucuMP/ZnKe/fphbrQIb.7hJujcbiAlW.bmcOcQga2'),
+('Toth Gabor', 'toth.gabor@email.com', '$2b$10$zrgvBTI0xPdsUmJAyY/F2ue8NoN6VgypezgQkkcMjzvBVO.O/JPn6'),
+('Szabo Anna', 'szabo.anna@email.com', '$2b$10$oh886lUfWnU8NSZveVXVquXANO6Ufn2vKX.vd6K0AkWU8FUL3wHnC'),
+('Horvath Peter', 'horvath.peter@email.com', '$2b$10$2dp8J9ZMCKz/xilWmsedrOGr64g3kHeOTSnlb97XBc868K3iDTuoC');
 GO
 

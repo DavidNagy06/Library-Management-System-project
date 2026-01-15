@@ -7,14 +7,15 @@ class Book {
 
     // Két query egyben: INSERT + SCOPE_IDENTITY
     const query = `
-      INSERT INTO Konyv (ISBN, Cim, Szerzo, KiadasiEv, Osszefoglalo, BoritoKep, PeldanyokSzama)
-      VALUES (@param0, @param1, @param2, @param3, @param4, @param5, @param6);
+      INSERT INTO Konyv (ISBN, TulajID, Cim, Szerzo, KiadasiEv, Osszefoglalo, BoritoKep, PeldanyokSzama)
+      VALUES (@param0, @param1, @param2, @param3, @param4, @param5, @param6, @param7);
       SELECT SCOPE_IDENTITY() as KID;
     `;
 
     try {
       const result = await db.query(query, [
         bookData.isbn,
+        bookData.tulajFid,
         bookData.cim,
         bookData.szerzo,
         bookData.kiadasiEv,
@@ -126,6 +127,12 @@ class Book {
 
     const result = await db.query(query, [id, change]);
     return result.recordset[0];
+  }
+
+  async deleteById(id) {
+    const query = `DELETE FROM Konyv WHERE KID = @param0`;
+    const result = await db.query(query, [id]);
+    return result.rowsAffected?.[0] > 0;
   }
 }
 

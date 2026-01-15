@@ -3,6 +3,7 @@ import Borrow from '../modules/borrow.js';
 import User from '../modules/user.js';
 
 import { upload } from '../middleware/upload.js';
+import { requireLogin, requireOwner } from '../middleware/auth.js';
 
 function registerHomeRoutes(app) {
   app.get('/', async (req, res) => {
@@ -54,7 +55,7 @@ function registerHomeRoutes(app) {
 }
 
 function registerNewBookRoutes(app) {
-  app.get('/books/new', (req, res) => {
+  app.get('/books/new', requireLogin, (req, res) => {
     console.log('Uj konyv urlap betoltese');
     res.render('books/new', {
       title: 'Uj konyv hozzaadasa',
@@ -62,11 +63,12 @@ function registerNewBookRoutes(app) {
     });
   });
 
-  app.post('/books', upload.single('borito'), async (req, res) => {
+  app.post('/books', requireLogin, upload.single('borito'), async (req, res) => {
     try {
       console.log('1');
       const bookData = {
         isbn: req.body.isbn,
+        tulajFid: req.session.user.FID,
         cim: req.body.cim,
         szerzo: req.body.szerzo,
         kiadasiEv: parseInt(req.body.kiadasiEv, 10),
@@ -148,6 +150,41 @@ function registerDetailRoutes(app) {
     } catch (err) {
       return res.status(500).json({ error: `Szerverhiba ${err.message}` });
     }
+  });
+
+  app.delete(
+    '/api/books/:id',
+    requireLogin,
+    async (req, res, next) => {
+      try {
+        const book = await Book.findByID(req.params.id);
+        if (!book) return res.status(404).json({ success: false, message: 'Nincs ilyen könyv' });
+
+        res.resourceOwnerId = book.TulajID;
+        return next();
+      } catch {
+        return res.status(500).json({ success: false, message: 'Szerverhiba (book lookup)' });
+      }
+    },
+    requireOwner,
+    async (req, res) => {
+      try {
+        const ok = await Book.deleteById(req.params.id);
+        return res.json({ success: ok });
+      } catch {
+        return res.status(500).json({ success: false, message: 'Szerverhiba (delete)' });
+      }
+    },
+  );
+
+  app.get('/my/borrows', requireLogin, async (req, res) => {
+    const userId = req.session.user.FID;
+    const borrows = await Borrow.findActiveByUser(userId);
+
+    return res.render('borrows/my', {
+      title: 'Saját aktív kölcsönzéseim',
+      borrows,
+    });
   });
 }
 export function registerBookRoutes(app) {

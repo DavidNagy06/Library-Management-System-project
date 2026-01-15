@@ -1,0 +1,17 @@
+<header class="top-bar">
+  <a href="/">Könyvtár</a>
+
+  <div class="auth-box">
+    <% if (user) { %>
+      <span>Bejelentkezve: <strong><%= user.Nev %></strong></span>
+      <a href="/my/borrows" style="margin-left:10px;">Sajat kolcsonzeseim</a>
+
+      <form action="/logout" method="post" style="display:inline;">
+        <button type="submit">Logout</button>
+      </form>
+    <% } else { %>
+      <a href="/login">Login</a>
+    <% } %>
+  </div>
+</header>
+<hr>

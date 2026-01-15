@@ -14,6 +14,18 @@ class User {
     const result = await db.query(query, [id]);
     return result.recordset[0];
   }
+
+  async findByEmail(email) {
+    const query = `SELECT TOP 1 FID, Nev, Email, Jelszo FROM Felhasznalo WHERE Email = @param0`;
+    const result = await db.query(query, [email]);
+    return result.recordset[0] || null;
+  }
+
+  async findByName(name) {
+    const query = `SELECT TOP 1 FID, Nev, Email, Jelszo FROM Felhasznalo WHERE Nev = @param0`;
+    const result = await db.query(query, [name]);
+    return result.recordset[0] || null;
+  }
 }
 
 export default new User();

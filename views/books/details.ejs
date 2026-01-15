@@ -7,6 +7,8 @@
     <link rel="stylesheet" type="text/css" href="../../styles.css">
 </head>
 <body>
+    <%- include('../partials/header') %>
+    
     <a href="/" class="back-link">← Vissza a listahoz</a>
     
     <!-- KÖNYV RÉSZLETEI -->
@@ -16,7 +18,7 @@
         <% } %>
         
         <h1><%= book.Cim %></h1>
-        <p><strong>Szerzo:</strong> <%= book.Szerzo %></p>
+        <p><strong>Szerzokkk:</strong> <%= book.Szerzo %></p>
         <p><strong>Kiadasi ev:</strong> <%= book.KiadasiEv %></p>
         <p><strong>ISBN:</strong> <%= book.ISBN %></p>
         <p><strong>Peldanyok szama:</strong> <%= book.PeldanyokSzama %> db</p>
@@ -24,6 +26,13 @@
         <% if (book.Osszefoglalo) { %>
             <h3>Osszefoglalo:</h3>
             <p><%= book.Osszefoglalo %></p>
+        <% } %>
+
+        <% const isOwner = user && (String(user.FID) === String(book.TulajID)); %>
+
+        <% if (isOwner) { %>
+        <button id="delete-book" data-book-id="<%= book.KID %>">Könyv törlése</button>
+        <div id="delete-msg"></div>
         <% } %>
         
         <div style="clear: both;"></div>
@@ -55,23 +64,19 @@
     <% } %>
     
     <!-- KÖLCSÖNZÉS ŰRLAP (ALJÁN) -->
+    <% if (user) { %>
     <div class="kolcsonzes">
-        <h2>Konyv kolcsonzese</h2>
+        <h2>Könyv kölcsönzése</h2>
         <form action="/borrow" method="post">
-            <input type="hidden" name="bookId" value="<%= book.KID %>">
-            
-            <label>Felhasznalo: </label>
-            <select name="userId" required>
-                <option value="">Valassz felhasznalot...</option>
-                <% users.forEach(user => { %>
-                    <option value="<%= user.FID %>"><%= user.Nev %></option>
-                <% }) %>
-            </select> <br><br>
-
-            <button type="submit">Kolcsonzes</button>
+        <input type="hidden" name="bookId" value="<%= book.KID %>">
+        <button type="submit">Kölcsönzés</button>
         </form>
     </div>
+    <% } else { %>
+        <p> Kölcsönzéshez jelentkezz be! <a href="/login">Login</a> </p>
+    <% } %>
 
+    <script src="/js/book_delete.js"></script>
     <script src="/js/borrow.js"></script>
 </body>
 </html>

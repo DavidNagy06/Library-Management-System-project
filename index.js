@@ -3,6 +3,7 @@ import { existsSync, mkdirSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import session from 'express-session';
 
 import registerRoutes from './routes/routes.js';
 
@@ -13,6 +14,19 @@ const dirname = path.dirname(filename);
 
 const app = express();
 const PORT = 3000;
+
+app.use(
+  session({
+    secret: 'titkos_jelszo',
+    resave: false,
+    saveUninitialized: false,
+  }),
+);
+
+app.use((req, res, next) => {
+  res.locals.user = req.session.user || null;
+  next();
+});
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(dirname, 'views'));

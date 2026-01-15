@@ -28,6 +28,20 @@ class Borrow {
     return result.recordset[0];
   }
 
+  async returnBookByUser(borrowId, userId) {
+    const query = `
+            UPDATE Kolcsonzes
+            SET VisszahozasiDatum = GETDATE(),
+                Allapot = 'visszahozva'
+            OUTPUT INSERTED.*
+            WHERE KolcsID = @param0
+              AND FID = @param1
+              AND VisszahozasiDatum IS NULL
+        `;
+    const result = await db.query(query, [borrowId, userId]);
+    return result.recordset[0];
+  }
+
   // asszinkron fuggveny amely segitsegevel lekerheztjuk azon felhasznalokat amelyek kikolcsonoztek konyveket
   async findActiveByBook(bookId) {
     const query = `
@@ -51,6 +65,20 @@ class Borrow {
 
     const result = await db.query(query, [userId, bookId]);
     return result.recordset[0] || null;
+  }
+
+  async findActiveByUser(userId) {
+    const query = `
+      SELECT k.KolcsID, k.KolcsonzesDatum,
+            b.KID, b.Cim, b.Szerzo, b.ISBN
+      FROM Kolcsonzes k
+      JOIN Konyv b ON b.KID = k.KID
+      WHERE k.FID = @param0
+        AND k.VisszahozasiDatum IS NULL
+      ORDER BY k.KolcsonzesDatum DESC
+    `;
+    const result = await db.query(query, [userId]);
+    return result.recordset;
   }
 }
 

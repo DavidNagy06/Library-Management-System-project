@@ -8,7 +8,7 @@ class User {
     return result.recordset;
   }
 
-  // asszinkron fuggveny amely segitsegevel megkapjuk egy adott felhasznalo adatait
+  // asszinkron fuggveny mely segitsegevel megkapjuk egy adott felhasznalo adatait
   async findByID(id) {
     const query = `SELECT * FROM Felhasznalo WHERE FID = @param0`;
     const result = await db.query(query, [id]);

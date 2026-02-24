@@ -11,7 +11,7 @@
     
     <a href="/" class="back-link">← Vissza a listahoz</a>
     
-    <!-- KÖNYV RÉSZLETEI -->
+    <!-- KONYV RESZLETEI -->
     <div class="book-detail">
         <% if (book.BoritoKep) { %>
             <img src="/uploads/<%= book.BoritoKep %>" alt="<%= book.Cim %>" style="max-width: 300px; float: left; margin-right: 20px;">
@@ -38,7 +38,7 @@
         <div style="clear: both;"></div>
     </div>
     
-    <!-- AKTÍV KÖLCSÖNZÉSEK -->
+    <!-- AKTIV KOLCSONZESEK -->
     <% if (borrows && borrows.length > 0) { %>
     <div style="width: 800px; margin: 0 auto;">
         <h3>Aktiv kolcsonzesek:</h3>
@@ -63,7 +63,7 @@
     </div>
     <% } %>
     
-    <!-- KÖLCSÖNZÉS ŰRLAP (ALJÁN) -->
+    <!-- KOLCSONZES URLAP (ALJAN) -->
     <% if (user) { %>
     <div class="kolcsonzes">
         <h2>Könyv kölcsönzése</h2>

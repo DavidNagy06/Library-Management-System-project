@@ -1,7 +1,7 @@
 import db from '../utils/dbconnection.js';
 
 class Borrow {
-  // asszinkron fuggveny amelyel uj Kolcsonzest kozunk letre
+  // asszinkron fuggveny amellyel uj Kolcsonzest kozunk letre
   async create(borrowData) {
     const query = `
                     INSERT INTO Kolcsonzes (FID, KID, KolcsonzesDatum, Allapot)

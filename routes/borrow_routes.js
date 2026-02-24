@@ -27,7 +27,7 @@ export function registerBorrowRoutes(app) {
 
       const existingBorrow = await Borrow.findActiveByUserAndBook(userId, bookId);
       if (existingBorrow) {
-        console.log('Ez a felhasznalo mar kolcsonozte ezt a konyvet');
+        console.log('Ez a felhasznalo mar kolcsonozte ezt a konyvet!');
         return res.redirect(`/books/${bookId}`);
       }
       console.log('Kolcsonzes letrehozasa');

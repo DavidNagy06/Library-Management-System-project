@@ -77,7 +77,7 @@ body {
 }
 
 .message-success {
-  color: green;
+  color: rgb(3, 113, 3);
 }
 
 .message-error {

@@ -14,7 +14,7 @@ export function registerErrorRoutes(app) {
     if (error.code === 'LIMIT_FILE_SIZE') {
       return res.status(400).render('error', {
         title: 'Feltoltesi hiba',
-        message: 'A fajl tul nagy. Maximalis meret: 2MB.',
+        message: 'A fajl tul nagy! Maximalis meret: 2MB.',
       });
     }
 

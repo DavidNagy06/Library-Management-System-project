@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (row) row.remove();
         }
       } catch (err) {
-        alert(`Hiba a torles soran: ' ${err.message}`);
+        alert(`Hiba a torles soran!: ' ${err.message}`);
       }
     });
   });

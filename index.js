@@ -61,6 +61,5 @@ app.use((req, res, next) => {
 registerRoutes(app);
 
 app.listen(PORT, () => {
-  console.log(`Szerver elindult a ${PORT} porton`);
   console.log(`A szerver fut: http://localhost:${PORT}`);
 });

@@ -3,7 +3,7 @@
 
   <div class="auth-box">
     <% if (user) { %>
-      <span>Bejelentkezve: <strong><%= user.Nev %></strong></span>
+      <span>Bejelentkezve:<strong><%= user.Nev %></strong></span>
       <a href="/my/borrows" style="margin-left:10px;">Sajat kolcsonzeseim</a>
 
       <form action="/logout" method="post" style="display:inline;">

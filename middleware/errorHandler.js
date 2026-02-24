@@ -12,7 +12,7 @@ export const errorHandler = (err, req, res) => {
 
   return res.status(500).render('error', {
     title: 'Szerverhiba',
-    message: 'Valami hiba tortent a keres feldolgozasa kozben.',
+    message: 'Valami hiba tortent a keres feldolgozasa kozben!',
   });
 };
 

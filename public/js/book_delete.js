@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        alert(data.message || 'Nem sikerült a törlés');
+        alert(data.message || 'Nem sikerült a törlés!');
         return;
       }
 

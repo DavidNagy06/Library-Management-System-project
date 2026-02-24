@@ -5,7 +5,7 @@ class Book {
   async create(bookData) {
     console.log('Konyv letrehozas, adatok:', bookData);
 
-    // Két query egyben: INSERT + SCOPE_IDENTITY
+    // Két query: INSERT + SCOPE_IDENTITY
     const query = `
       INSERT INTO Konyv (ISBN, TulajID, Cim, Szerzo, KiadasiEv, Osszefoglalo, BoritoKep, PeldanyokSzama)
       VALUES (@param0, @param1, @param2, @param3, @param4, @param5, @param6, @param7);

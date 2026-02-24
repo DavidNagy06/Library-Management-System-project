@@ -8,7 +8,7 @@ document.querySelectorAll('.isbn-link').forEach((link) => {
 
     try {
       const res = await fetch(`/api/books/${bookId}/details`);
-      if (!res.ok) throw new Error(`HTTP hiba: ${res.status}`);
+      if (!res.ok) throw new Error(`HTTP hiba!: ${res.status}`);
       const data = await res.json();
 
       const osszefoglaloP = document.createElement('p');

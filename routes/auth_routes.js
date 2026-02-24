@@ -11,7 +11,7 @@ export function registerAuthRoutes(app) {
       const { name, password } = req.body;
 
       if (!name || !password) {
-        return res.status(400).render('auth/login', { error: 'Adj meg egy nevet es jelszot!' });
+        return res.status(400).render('auth/login', { error: 'Adj meg nevet es jelszot!' });
       }
 
       const user = await User.findByName(name);

@@ -57,7 +57,7 @@ CREATE TABLE Kolcsonzes (
 );
 
 INSERT INTO Konyv(ISBN, TulajID, Cim, Szerzo, KiadasiEv, Osszefoglalo, BoritoKep, PeldanyokSzama) VALUES
-(1444, 1, 'Harry Potter 2', 'J.K.Rowling', 2015, 'Ez a vilag legjobb konyve', 'HP2.jpg', 5);
+(1444, 1, 'Harry Potter 3', 'J.K.Rowling', 2015, 'Ez a vilag legjobb konyve', 'HP2.jpg', 5);
 
 INSERT INTO Felhasznalo(Nev, Email, Jelszo) VALUES
 ('Kovacs Janos', 'kovacs.janos@email.com', '$2b$10$gbe5P.q18CGYiQsDgbf35eJw/o4FOpKzkAyKel9OyL9GsmnlB70mu'),

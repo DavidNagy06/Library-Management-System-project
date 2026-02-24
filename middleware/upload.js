@@ -24,7 +24,7 @@ const fileFilter = (req, file, cb) => {
     return cb(null, true);
   }
 
-  return cb(new Error('Csak kepek tolthetok fel!'));
+  return cb(new Error('Csak kepek tolthetok fel.'));
 };
 
 export const upload = multer({

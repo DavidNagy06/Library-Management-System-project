@@ -19,7 +19,7 @@ bookForm.addEventListener('submit', async (e) => {
       bookMsg.style.color = 'green';
       bookForm.reset();
     } else {
-      bookMsg.textContent = `Hiba: ${result.error}`;
+      bookMsg.textContent = `Hiba!: ${result.error}`;
       bookMsg.style.color = 'red';
     }
   } catch (err) {

@@ -16,7 +16,7 @@ class Database {
       console.log('Sikeres csatlakozas az adatbazishoz');
       return this.pool;
     } catch (err) {
-      console.log('Sikertelen csatlakozas:', err);
+      console.log('Sikertelen csatlakozas!:', err);
       throw err;
     }
   }

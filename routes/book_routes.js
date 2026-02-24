@@ -130,7 +130,7 @@ function registerDetailRoutes(app) {
         users,
       });
     } catch (error) {
-      console.error('Hiba a konyv reszletek betoltesenel:', error.message);
+      console.error('Hiba a konyv reszletek betoltesenel!:', error.message);
       return res.render('error', {
         title: 'Hiba',
         message: 'Hiba tortent az adatok betoltese kozben',
